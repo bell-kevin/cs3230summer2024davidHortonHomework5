@@ -8,6 +8,8 @@ Instructions:
 
 ● Do “git checkout -b assignment5” from the branch that has your work for assignment #4.
 
+![p](https://github.com/bell-kevin/cs3230summer2024davidHortonHomework5/blob/main/screenshots/Screenshot%20from%202024-06-05%2022-03-14.png)
+
 ● Write some code:
 
 ○ Rewrite the getIntentFromString method in AlexaIntent to find a match by converting the
