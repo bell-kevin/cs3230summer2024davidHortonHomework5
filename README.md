@@ -126,6 +126,50 @@ and calls AlexaIntentHandler
 doing today)
 
 
+
+
+the below HandlerSpeechlet.java has no errors:
+
+package com.weber.cs3230.alexa;
+
+import com.amazon.speech.json.SpeechletRequestEnvelope;
+import com.amazon.speech.speechlet.*;
+import com.weber.cs3230.AlexaIntentHandler;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+@Component
+public class HandlerSpeechlet implements SpeechletV2 {
+    private final AlexaIntentHandler alexaIntentHandler;
+
+    @Autowired
+    public HandlerSpeechlet(AlexaIntentHandler alexaIntentHandler) {
+        this.alexaIntentHandler = alexaIntentHandler;
+    }
+
+    @Override
+    public void onSessionStarted(SpeechletRequestEnvelope<SessionStartedRequest> speechletRequestEnvelope) {
+
+    }
+
+    @Override
+    public SpeechletResponse onLaunch(SpeechletRequestEnvelope<LaunchRequest> speechletRequestEnvelope) {
+        return null;
+    }
+
+    @Override
+    public SpeechletResponse onIntent(SpeechletRequestEnvelope<IntentRequest> speechletRequestEnvelope) {
+        return null;
+    }
+
+    @Override
+    public void onSessionEnded(SpeechletRequestEnvelope<SessionEndedRequest> speechletRequestEnvelope) {
+
+    }
+}
+
+
+
 --------------------------------------------------------------------------------------------------------------------------
 == We're Using GitHub Under Protest ==
 
