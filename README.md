@@ -168,6 +168,73 @@ Change that to test the different possible intents.
 
 That’s it! It should work now and you can debug it also.
 
+Here’s a step-by-step guide on how to make a POST request using curl on Ubuntu:
+
+1. Open Terminal: You can do this by pressing Ctrl + Alt + T on your keyboard.
+
+2. Prepare the JSON Request Body: You need to create a JSON file with the request body. You can use a text editor like nano to do this. In your terminal, type nano request.json and press Enter. This will open a new file in nano.
+   
+3. Enter the JSON: Now, you need to enter the following JSON into the nano editor:
+
+{
+
+  "version":"1.0",
+  
+  "session":{
+  
+    "new":false,
+    
+    "sessionId":"test",
+    
+    "application":{
+    
+      "applicationId":"test"
+      
+    },
+    
+    "attributes":{
+    
+      "conversation":"true"
+      
+    }
+    
+  },
+  
+  "request":{
+  
+    "type":"IntentRequest",
+    
+    "requestId":"123212321",
+    
+    "locale":"en-US",
+    
+    "timestamp":"2022-06-10T05:18:13Z",
+    
+    "intent":{
+    
+      "name":"HowAreYou",
+      
+      "confirmationStatus":"NONE"
+      
+    }
+    
+  }
+  
+}
+
+Remember to replace "HOW_ARE_YOU" with the name of the intent you want to test. The intent names are defined in your AlexaIntent enum. For example, if you want to test the “TellMeAJoke” intent, you would replace "HOW_ARE_YOU" with "TellMeAJoke".
+
+4. Save and Close the File: Once you’ve entered the JSON, you can save and close the file by pressing Ctrl + X, then Y, then Enter.
+
+5. Make the POST Request: Now, you can make the POST request. In your terminal, type the following command and press Enter:
+
+curl -X POST -H "Content-Type: application/json" -d @request.json http://localhost:8080/alexa
+
+This command sends a POST request to http://localhost:8080/alexa with the JSON you saved in request.json as the request body.
+
+bell@bell-desktop:~$ curl -X POST -H "Content-Type: application/json" -d @request.json http://localhost:8080/alexa
+{"version":"1.0","response":{"shouldEndSession":true,"outputSpeech":{"type":"PlainText","text":"I'm just a program, so I don't have feelings."},"card":{"type":"Standard","title":"Intent Response","text":"I'm just a program, so I don't have feelings."}},"userAgent":"ask-java/1.8.1 Java/17.0.11"}
+
 ● Double check that the project compiles and everything works
 
 ● Stage your changes: git add .
