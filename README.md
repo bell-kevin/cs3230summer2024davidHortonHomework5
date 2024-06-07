@@ -110,6 +110,10 @@ Options” field paste this in:
 
 -Dcom.amazon.speech.speechlet.servlet.disableRequestSignatureCheck=true
 
+![p](https://github.com/bell-kevin/cs3230summer2024davidHortonHomework5/blob/main/screenshots/Screenshot%20from%202024-06-06%2019-47-01.png)
+
+![p](https://github.com/bell-kevin/cs3230summer2024davidHortonHomework5/blob/main/screenshots/Screenshot%20from%202024-06-06%2019-47-28.png)
+
 ● If your service is already running from IntelliJ, restart it.
 
 ● In something like Postman or curl you just need to make a POST to
@@ -161,6 +165,10 @@ http://localhost:8080/alexa with this JSON request body:
 }
 
 }
+
+![p](https://github.com/bell-kevin/cs3230summer2024davidHortonHomework5/blob/main/screenshots/Screenshot%20from%202024-06-06%2020-01-47.png)
+
+![p](https://github.com/bell-kevin/cs3230summer2024davidHortonHomework5/blob/main/screenshots/Screenshot%20from%202024-06-06%2020-01-14.png)
 
 The only part of that request body that needs to change is the “intentNameFromYourEnum”.
 
@@ -234,6 +242,8 @@ This command sends a POST request to http://localhost:8080/alexa with the JSON y
 
 bell@bell-desktop:~$ curl -X POST -H "Content-Type: application/json" -d @request.json http://localhost:8080/alexa
 {"version":"1.0","response":{"shouldEndSession":true,"outputSpeech":{"type":"PlainText","text":"I'm just a program, so I don't have feelings."},"card":{"type":"Standard","title":"Intent Response","text":"I'm just a program, so I don't have feelings."}},"userAgent":"ask-java/1.8.1 Java/17.0.11"}
+
+![p](https://github.com/bell-kevin/cs3230summer2024davidHortonHomework5/blob/main/screenshots/Screenshot%20from%202024-06-06%2020-33-08.png)
 
 ● Double check that the project compiles and everything works
 
