@@ -97,7 +97,6 @@ Heroku will shut down your API after a period of inactivity)
 ○ To test your changes follow the instructions in this PDF:
 
 https://drive.google.com/file/d/1cxZgkGYy-oyvnJFUUkS9rdE2VwL4oRNP/view?usp=sha
-ring
 
 Alexa Local Testing Instructions:
 
