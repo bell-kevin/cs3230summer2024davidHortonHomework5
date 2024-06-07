@@ -88,6 +88,10 @@ https://<nameofyourapp>.herokuapp.com/health URL because this is a nice and
 easy way to “warm up” your Heroku API before using your Alexa skill (since
 Heroku will shut down your API after a period of inactivity)
 
+![p](https://github.com/bell-kevin/cs3230summer2024davidHortonHomework5/blob/main/screenshots/Screenshot%20from%202024-06-06%2020-56-40.png)
+
+![p](https://github.com/bell-kevin/cs3230summer2024davidHortonHomework5/blob/main/screenshots/Screenshot%20from%202024-06-06%2020-56-28.png)
+
 ○ To test your changes follow the instructions in this PDF:
 
 https://drive.google.com/file/d/1cxZgkGYy-oyvnJFUUkS9rdE2VwL4oRNP/view?usp=sha
