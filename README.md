@@ -88,6 +88,8 @@ https://<nameofyourapp>.herokuapp.com/health URL because this is a nice and
 easy way to “warm up” your Heroku API before using your Alexa skill (since
 Heroku will shut down your API after a period of inactivity)
 
+![p](https://github.com/bell-kevin/cs3230summer2024davidHortonHomework5/blob/main/screenshots/Screenshot%20from%202024-06-06%2021-16-37.png)
+
 ![p](https://github.com/bell-kevin/cs3230summer2024davidHortonHomework5/blob/main/screenshots/Screenshot%20from%202024-06-06%2020-56-40.png)
 
 ![p](https://github.com/bell-kevin/cs3230summer2024davidHortonHomework5/blob/main/screenshots/Screenshot%20from%202024-06-06%2020-56-28.png)
@@ -253,13 +255,19 @@ bell@bell-desktop:~$ curl -X POST -H "Content-Type: application/json" -d @reques
 
 ● Stage your changes: git add .
 
+![p](https://github.com/bell-kevin/cs3230summer2024davidHortonHomework5/blob/main/screenshots/Screenshot%20from%202024-06-06%2021-13-17.png)
+
 ● Commit your changes: git commit -m “write a good commit message here”
 
 ● Push your commit: git push -u origin assignment5
 
 ● Push your changes to heroku: git push heroku assignment5:main
 
+![p](https://github.com/bell-kevin/cs3230summer2024davidHortonHomework5/blob/main/screenshots/Screenshot%20from%202024-06-06%2021-13-41.png)
+
 ● Run the generateAssignmentFile gradle task
+
+![p](https://github.com/bell-kevin/cs3230summer2024davidHortonHomework5/blob/main/screenshots/Screenshot%20from%202024-06-06%2021-14-43.png)
 
 ● Upload the submitToCanvas.asn file to Canvas
 
