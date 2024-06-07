@@ -93,6 +93,81 @@ Heroku will shut down your API after a period of inactivity)
 https://drive.google.com/file/d/1cxZgkGYy-oyvnJFUUkS9rdE2VwL4oRNP/view?usp=sha
 ring
 
+Alexa Local Testing Instructions:
+
+How to simulate Alexa calls to your locally running service
+
+Testing Alexa skill APIs in a local dev environment can be a pain because one of the
+requirements that Amazon has for the API is that it can only accept skill-related calls from
+Amazon. To make calls from your local machine (which is of course not Amazon) you need to
+disable this check.
+
+*Important: don’t do any of this in your Heroku app. You want the Heroku app to only allow calls
+from Amazon to guarantee it is secure. These steps are only for your local dev environment.
+
+● In IntelliJ edit the run configuration of your AlexaServiceApplication and in the “VM
+Options” field paste this in:
+
+-Dcom.amazon.speech.speechlet.servlet.disableRequestSignatureCheck=true
+
+● If your service is already running from IntelliJ, restart it.
+
+● In something like Postman or curl you just need to make a POST to
+
+http://localhost:8080/alexa with this JSON request body:
+
+{
+
+"version":"1.0",
+
+"session":{
+
+"new":false,
+
+"sessionId":"test",
+
+"application":{
+
+"applicationId":"test"
+
+},
+
+"attributes":{
+
+"conversation":"true"
+
+}
+
+},
+
+"request":{
+
+"type":"IntentRequest",
+
+"requestId":"123212321",
+
+"locale":"en-US",
+
+"timestamp":"2022-06-10T05:18:13Z",
+
+"intent":{
+
+"name":"intentNameFromYourEnum",
+
+"confirmationStatus":"NONE"
+
+}
+
+}
+
+}
+
+The only part of that request body that needs to change is the “intentNameFromYourEnum”.
+
+Change that to test the different possible intents.
+
+That’s it! It should work now and you can debug it also.
+
 ● Double check that the project compiles and everything works
 
 ● Stage your changes: git add .
@@ -124,51 +199,6 @@ and calls AlexaIntentHandler
 
 5 You have a health check endpoint in MainRestController (instead of what it’s
 doing today)
-
-
-
-
-the below HandlerSpeechlet.java has no errors:
-
-package com.weber.cs3230.alexa;
-
-import com.amazon.speech.json.SpeechletRequestEnvelope;
-import com.amazon.speech.speechlet.*;
-import com.weber.cs3230.AlexaIntentHandler;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
-
-@Component
-public class HandlerSpeechlet implements SpeechletV2 {
-    private final AlexaIntentHandler alexaIntentHandler;
-
-    @Autowired
-    public HandlerSpeechlet(AlexaIntentHandler alexaIntentHandler) {
-        this.alexaIntentHandler = alexaIntentHandler;
-    }
-
-    @Override
-    public void onSessionStarted(SpeechletRequestEnvelope<SessionStartedRequest> speechletRequestEnvelope) {
-
-    }
-
-    @Override
-    public SpeechletResponse onLaunch(SpeechletRequestEnvelope<LaunchRequest> speechletRequestEnvelope) {
-        return null;
-    }
-
-    @Override
-    public SpeechletResponse onIntent(SpeechletRequestEnvelope<IntentRequest> speechletRequestEnvelope) {
-        return null;
-    }
-
-    @Override
-    public void onSessionEnded(SpeechletRequestEnvelope<SessionEndedRequest> speechletRequestEnvelope) {
-
-    }
-}
-
-
 
 --------------------------------------------------------------------------------------------------------------------------
 == We're Using GitHub Under Protest ==
