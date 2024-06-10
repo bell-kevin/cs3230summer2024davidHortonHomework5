@@ -2,6 +2,8 @@
 
 # CS 3230 Assignment #5
 
+Heroku.com login email address: kevinBell4@mail.weber.edu
+
 Goal: use a lambda and get everything ready for Alexa to call your code.
 
 Instructions:
