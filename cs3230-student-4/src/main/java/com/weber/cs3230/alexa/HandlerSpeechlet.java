@@ -10,10 +10,12 @@ import org.springframework.stereotype.Component;
 @Component
 public class HandlerSpeechlet implements SpeechletV2 {
     private final AlexaIntentHandler alexaIntentHandler;
+    private final AlexaUtils alexaUtils;
 
     @Autowired
     public HandlerSpeechlet(AlexaIntentHandler alexaIntentHandler) {
         this.alexaIntentHandler = alexaIntentHandler;
+        this.alexaUtils = new AlexaUtils("Could you please repeat that?");
     }
 
     @Override
@@ -24,7 +26,6 @@ public class HandlerSpeechlet implements SpeechletV2 {
     @Override
     public SpeechletResponse onLaunch(SpeechletRequestEnvelope<LaunchRequest> requestEnvelope) {
         Session session = requestEnvelope.getSession();
-        AlexaUtils alexaUtils = new AlexaUtils("Reprompt Text");
         return alexaUtils.getOnLaunchResponse(session, "Title", "Text");
     }
 
@@ -35,7 +36,6 @@ public class HandlerSpeechlet implements SpeechletV2 {
         String intentName = intent.getName();
 
         String response = alexaIntentHandler.handleIntent(intentName);
-        AlexaUtils alexaUtils = new AlexaUtils("Could you please repeat that?");
 
         if (response == null) {
             return alexaUtils.getUnrecognizedResponse(session, "Unrecognized Intent", "Sorry, I didn't understand that.");
